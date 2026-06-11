@@ -22,19 +22,19 @@ console.log(Reflect.getOwnPropertyDescriptor(obj
 
 // Operações de modificação (destrutivas)
 // -Reflect.deleteProperty
-const pessoa = {nome:'DevJocas', idade:23, cidade:'Luanda'}
+const pessoa =  {nome:"DevJocas", idade:23, cidade:"Luanda"}
 console.log(pessoa)
 let deletarProp =  Reflect.deleteProperty(pessoa, 'idade')
 console.log(deletarProp)
 
-// Reflect.defineMetadata() //Reflect.getMetadata() — para metadados (com bibliotecas)
+Reflect.defineMetadata() //Reflect.getMetadata() — para metadados (com bibliotecas)
 
-// Chamada de funções
-// Reflect.apply(fn, thisArg, args)
+Chamada de funções
+Reflect.apply(fn, thisArg, args)
 
-let numero = [1, 2, 3]
-let maiorValor = Reflect.apply(Math.max, null, numero) 
-// Reflect.apply(Math.max, null, [1,2,3])
+const numero = [1, 2, 3]
+const  maiorValor = Reflect.apply(Math.max, null, numero) 
+Reflect.apply(Math.max, null, [1,2,3])
 console.log(maiorValor);
 
 const pessoa = {
@@ -69,6 +69,17 @@ console.log("pessoa->",Reflect.getPrototypeOf(pessoa))
 console.log("obj->",Reflect.getPrototypeOf(obj))
 console.log("str->",Reflect.getPrototypeOf(str))
 
+
+// usando o Reflect.defineProperty()
+const pessoa = {
+    nome:"DevJocas",
+    idade: 23,
+    cidade:'Luanda'
+}
+const definirProp = Reflect.defineProperty(pessoa, 'curso', {value:'JavaScript',writable:true})
+console.log(definirProp)
+pessoa.curso = 'Python' //Alterando valor da prop
+console.log(pessoa.curso) 
 
 
 
